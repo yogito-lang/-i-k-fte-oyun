@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yogito Pixel World</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 text-white overflow-hidden">
+    <div id="game-container" class="relative w-screen h-screen">
+        <canvas id="pixel-canvas" class="absolute inset-0 cursor-crosshair"></canvas>
+
+        <!-- UI Overlays -->
+        <div id="ui-top" class="absolute top-4 left-4 flex gap-4 pointer-events-none">
+            <div class="bg-black/60 p-4 rounded-lg pointer-events-auto">
+                <h1 class="text-xl font-bold text-yellow-500">Yogito Pixel World</h1>
+                <p id="stats" class="text-sm">Pixels: <span id="pixel-count">0</span></p>
+            </div>
+            <div id="auth-info" class="bg-black/60 p-4 rounded-lg pointer-events-auto">
+                <button id="login-btn" class="bg-blue-600 px-4 py-1 rounded">Login</button>
+            </div>
+        </div>
+
+        <div id="ui-right" class="absolute top-4 right-4 flex flex-col gap-4 max-h-[80vh] overflow-y-auto pointer-events-none">
+            <div class="bg-black/60 p-4 rounded-lg pointer-events-auto">
+                <h2 class="font-bold border-b border-gray-600 mb-2">Leaderboard</h2>
+                <ul id="leaderboard" class="text-sm">
+                    <li>Loading...</li>
+                </ul>
+            </div>
+            <div id="team-panel" class="bg-black/60 p-4 rounded-lg pointer-events-auto">
+                <h2 class="font-bold border-b border-gray-600 mb-2">Team</h2>
+                <input id="team-name" type="text" placeholder="Team Name" class="bg-black text-xs p-1 rounded w-full mb-1">
+                <button id="join-team-btn" class="bg-blue-600 px-2 py-1 rounded text-xs w-full">Join/Create Team</button>
+                <p id="current-team" class="text-xs mt-1 text-gray-400"></p>
+            </div>
+            <div id="admin-panel" class="hidden bg-red-900/60 p-4 rounded-lg pointer-events-auto">
+                <h2 class="font-bold border-b border-red-400 mb-2">Admin Panel</h2>
+                <button id="snapshot-btn" class="bg-red-600 px-2 py-1 rounded text-xs mb-2 w-full">Take Snapshot</button>
+                <input id="ban-username" type="text" placeholder="Username to ban" class="bg-black text-xs p-1 rounded w-full mb-1">
+                <button id="ban-btn" class="bg-red-700 px-2 py-1 rounded text-xs w-full">Ban User</button>
+            </div>
+        </div>
+
+        <div id="ui-bottom" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4">
+            <div id="color-palette" class="bg-black/60 p-2 rounded-lg flex gap-1 max-w-[90vw] overflow-x-auto">
+                <!-- Colors will be injected here -->
+            </div>
+            <div class="bg-black/60 p-2 rounded-lg flex gap-4">
+                <button id="brush-tool" class="p-2 bg-blue-600 rounded active">🖌️ Brush</button>
+                <button id="eraser-tool" class="p-2 bg-gray-700 rounded">🧽 Eraser</button>
+                <button id="grid-toggle" class="p-2 bg-gray-700 rounded"># Grid</button>
+                <input type="color" id="custom-color" class="w-10 h-10 bg-transparent border-none cursor-pointer">
+            </div>
+        </div>
+
+        <!-- Modals -->
+        <div id="auth-modal" class="hidden absolute inset-0 bg-black/80 flex items-center justify-center z-50">
+            <div class="bg-gray-800 p-8 rounded-xl w-96">
+                <div id="login-form">
+                    <h2 class="text-2xl font-bold mb-4">Login</h2>
+                    <input id="login-user" type="text" placeholder="Username" class="w-full mb-4 p-2 rounded bg-gray-700">
+                    <input id="login-pass" type="password" placeholder="Password" class="w-full mb-4 p-2 rounded bg-gray-700">
+                    <button id="do-login" class="w-full bg-blue-600 py-2 rounded font-bold mb-4">Sign In</button>
+                    <p class="text-center text-sm">Don't have an account? <a href="#" id="show-register" class="text-blue-400">Register</a></p>
+                </div>
+                <div id="register-form" class="hidden">
+                    <h2 class="text-2xl font-bold mb-4">Register</h2>
+                    <input id="reg-user" type="text" placeholder="Username" class="w-full mb-4 p-2 rounded bg-gray-700">
+                    <input id="reg-email" type="email" placeholder="Email" class="w-full mb-4 p-2 rounded bg-gray-700">
+                    <input id="reg-pass" type="password" placeholder="Password" class="w-full mb-4 p-2 rounded bg-gray-700">
+                    <button id="do-register" class="w-full bg-green-600 py-2 rounded font-bold mb-4">Sign Up</button>
+                    <p class="text-center text-sm">Already have an account? <a href="#" id="show-login" class="text-blue-400">Login</a></p>
+                </div>
+                <button id="close-modal" class="mt-4 text-gray-400 text-sm w-full text-center">Close</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

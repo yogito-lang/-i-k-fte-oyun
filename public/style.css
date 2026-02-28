@@ -1,0 +1,30 @@
+#pixel-canvas {
+    image-rendering: pixelated;
+    background-color: #222;
+}
+
+#color-palette::-webkit-scrollbar {
+    height: 4px;
+}
+
+#color-palette::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 2px;
+}
+
+.color-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    flex-shrink: 0;
+}
+
+.color-swatch.active {
+    border-color: white;
+}
+
+.pointer-events-auto {
+    pointer-events: auto;
+}
